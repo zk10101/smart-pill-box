@@ -24,12 +24,12 @@ The generated project can be refreshed from the current normal Keil project with
 
 ## Build and flash the ESP image
 
-Open `../../esp32/zhinengyaohe_esp/zhinengyaohe_esp.ino` in Arduino IDE. Select **ESP32C3 Dev Module**, install the **PubSubClient** library, and use **Sketch > Export Compiled Binary**. Find the resulting `zhinengyaohe_esp.ino.merged.bin` (4 MB full flash image). A plain `zhinengyaohe_esp.ino.bin` is only the application image and must not be written at `0x0`.
+Open `../../../esp32/zhinengyaohe_esp/zhinengyaohe_esp.ino` in Arduino IDE. Select **ESP32C3 Dev Module**, install the **PubSubClient** library, and use **Sketch > Export Compiled Binary**. Find the resulting `zhinengyaohe_esp.ino.merged.bin` (4 MB full flash image). A plain `zhinengyaohe_esp.ino.bin` is only the application image and must not be written at `0x0`.
 
 Close any serial monitor using the USB-TTL COM port. The following script first probes the ESP flash ID through the bridge and only then writes the merged image; replace `COM7` and the image path with your actual values:
 
 ```powershell
-& 'C:\Users\16033\Desktop\smart-pill-box\smart-pill-box\tools\esp_flash_bridge\flash_esp.ps1' -Port COM7 -Image 'C:\path\to\zhinengyaohe_esp.ino.merged.bin'
+& 'C:\Users\16033\Desktop\smart-pill-box\smart-pill-box\stm32\tools\esp_flash_bridge\flash_esp.ps1' -Port COM7 -Image 'C:\path\to\zhinengyaohe_esp.ino.merged.bin'
 ```
 
 The script uses the `esptool.exe` installed by the Arduino ESP32 board package, with manual reset (`--before no-reset --after no-reset`). During the flash-ID probe, a valid chip ID proves the PC, H1, STM32 bridge, ESP ROM bootloader, and return path are working. A completed `write-flash` plus esptool verification proves the image was written. If the probe fails, do not try to flash repeatedly; check H3, 3.3 V supply, H1 TX/RX crossing, and ESP GPIO8/EN.

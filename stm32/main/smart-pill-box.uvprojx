@@ -440,22 +440,22 @@
             <File>
               <FileName>app_actuator.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\user\app_actuator.h</FilePath>
+              <FilePath>.\user\app\app_actuator.h</FilePath>
             </File>
             <File>
               <FileName>app_command.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\user\app_command.h</FilePath>
+              <FilePath>.\user\app\app_command.h</FilePath>
             </File>
             <File>
               <FileName>app_power.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\user\app_power.h</FilePath>
+              <FilePath>.\user\app\app_power.h</FilePath>
             </File>
             <File>
               <FileName>app_ui.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\user\app_ui.h</FilePath>
+              <FilePath>.\user\app\app_ui.h</FilePath>
             </File>
             <File>
               <FileName>app_port.h</FileName>

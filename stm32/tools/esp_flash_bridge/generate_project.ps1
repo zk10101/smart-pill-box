@@ -1,4 +1,4 @@
-$source = Join-Path $PSScriptRoot '..\..\smart-pill-box.uvprojx'
+$source = Join-Path $PSScriptRoot '..\..\main\smart-pill-box.uvprojx'
 $destination = Join-Path $PSScriptRoot 'ESP_Flash_Bridge.uvprojx'
 $project = [IO.File]::ReadAllText($source)
 $groups = [regex]::Matches($project, '(?s)<Group>.*?</Group>')
@@ -28,7 +28,7 @@ for ($groupIndex = $groups.Count - 1; $groupIndex -ge 0; $groupIndex--) {
         $block = $block.Replace('<FileName>main.c</FileName>', '<FileName>bridge_main.c</FileName>')
         $block = $block.Replace('<FilePath>.\user\main.c</FilePath>', '<FilePath>.\bridge_main.c</FilePath>')
     } else {
-        $block = $block.Replace('<FilePath>.\' + $name + '\', '<FilePath>..\..\' + $name + '\')
+        $block = $block.Replace('<FilePath>.\' + $name + '\', '<FilePath>..\..\main\' + $name + '\')
     }
     $project = $project.Remove($group.Index, $group.Length).Insert($group.Index, $block)
 }
@@ -38,7 +38,7 @@ $project = $project.Replace('<OutputDirectory>.\Objects\</OutputDirectory>', '<O
 $project = $project.Replace('<ListingPath>.\Listings\</ListingPath>', '<ListingPath>.\BridgeListings\</ListingPath>')
 $project = $project.Replace('<OutputName>Project</OutputName>', '<OutputName>ESP_Flash_Bridge</OutputName>')
 $project = $project.Replace('<IncludePath>.\library;.\start;.\user;.\user\app;.\user\bsp;.\system</IncludePath>',
-                            '<IncludePath>..\..\library;..\..\start;..\..\user</IncludePath>')
+                            '<IncludePath>..\..\main\library;..\..\main\start;..\..\main\user</IncludePath>')
 $project = [regex]::Replace($project, '(?m)^[ \t]+(?=\r?$)', '')
 
 [IO.File]::WriteAllText($destination, $project, [Text.UTF8Encoding]::new($false))

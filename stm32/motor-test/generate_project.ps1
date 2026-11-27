@@ -1,4 +1,4 @@
-$source = Join-Path $PSScriptRoot '..\smart-pill-box.uvprojx'
+$source = Join-Path $PSScriptRoot '..\main\smart-pill-box.uvprojx'
 $destination = Join-Path $PSScriptRoot 'X28S_Motor_Test.uvprojx'
 $project = [IO.File]::ReadAllText($source)
 $groups = [regex]::Matches($project, '(?s)<Group>.*?</Group>')
