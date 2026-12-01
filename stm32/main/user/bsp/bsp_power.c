@@ -28,10 +28,14 @@ void PwrHw_Init(void)
     GPIO_Init(PWR_KEY_PORT, &g);
     GPIO_ResetBits(PWR_KEY_PORT, PWR_KEY_PIN);
 
-    /* PA8: ESP32 EN，推挽输出，默认拉高使能模块 */
+    /* PA8: 使用 H1 外置 ESP 时，板载未烧录的 ESP32-C3 保持复位。 */
     g.GPIO_Pin = NET_EN_PIN;
     GPIO_Init(NET_EN_PORT, &g);
+#if NET_UART_CHANNEL == 0U
     GPIO_SetBits(NET_EN_PORT, NET_EN_PIN);
+#else
+    GPIO_ResetBits(NET_EN_PORT, NET_EN_PIN);
+#endif
 
     /* PC8/PC9: 分压检测输入（外部 100k/100k 已确定电平，无需上下拉） */
     g.GPIO_Mode  = GPIO_Mode_IN_FLOATING;

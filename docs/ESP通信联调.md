@@ -1,5 +1,7 @@
 # ESP32-C3 与 STM32 通信联调
 
+> 此文档适用于板载 ESP32-C3。手持 ESP-01S 的 OneNET 联调请看 [ESP-01S 从零联调](ESP01S_OneNET从零联调.md)；当前 STM32 固件的 `NET_UART_CHANNEL=1` 指向 H1 外置 ESP-01S。
+
 本仓库的 ESP 固件在 `esp32/zhinengyaohe_esp/`。顶层相邻目录 `zhinengyaohe_esp/` 的旧 `.ino` 是原始草稿，命令码、校验和和在线判断均与当前 STM32 不兼容，不应烧录。`云端/stm32_pillbox_comm_v4.c` 也是旧设计示例，使用 `OPEN:1\r\n` 等文本命令和不同的引脚，不能直接并入当前 Keil 工程。
 
 ## 已实现的数据流

@@ -5,5 +5,6 @@
 | 硬件与接线 | [硬件评审](硬件评审.md)、[12 格转盘接线与联调](12格转盘接线与联调.md) |
 | STM32 逻辑 | [三层架构与接口](三层架构与接口.md)、[执行机构状态机](执行机构状态机.md) |
 | 通信与联调 | [串口指令协议](串口指令协议.md)、[ESP 通信联调](ESP通信联调.md) |
+| ESP-01S 接入 OneNET | [ESP-01S 从零联调](ESP01S_OneNET从零联调.md) |
 
 Keil 工程入口位于 `../stm32/main/`、`../stm32/motor-test/` 和 `../stm32/tools/esp_flash_bridge/`。ESP 草图入口位于 `../esp32/`。

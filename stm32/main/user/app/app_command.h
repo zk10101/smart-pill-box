@@ -4,8 +4,8 @@
  * ============================================================
  * 表现层：串口指令接口（对上位机 / 云端 / 摄像头）
  *
- *   通道：UART1 = ESP32-C3（上行，云端指令从这里进来）
- *         UART2 = 摄像头 MaixBit(K210)（下行，发触发、收识别结果）
+ *   当前：UART2 = H1 外置 ESP-01S；UART1 = 板载 ESP32-C3（保持复位）。
+ *   通道由 app_config.h 的 NET_UART_CHANNEL 选择。
  *
  *   帧格式：0xAA 0x55 | CMD | LEN | DATA[LEN] | SUM
  *           SUM = (CMD + LEN + ΣDATA) & 0xFF
@@ -58,6 +58,7 @@
 void     Cmd_Init(void);
 void     Cmd_Tick(void);                 /* 主循环调用：收帧 + 分发 */
 void     Cmd_ReportEvent(uint8_t ev, uint8_t a, uint8_t b);   /* 主动上报到 ESP32 */
-void     Cmd_GetLinkStatus(uint8_t *uart_ok, uint8_t *wifi_ok, uint8_t *mqtt_ok);
+void     Cmd_GetLinkStatus(uint8_t *uart_ok, uint8_t *wifi_ok,
+                           uint8_t *mqtt_ok, uint8_t *cloud_ok);
 
 #endif /* __APP_COMMAND_H */

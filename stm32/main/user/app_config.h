@@ -48,6 +48,7 @@
 
 /* ================= 串口 ================= */
 #define UART_BAUDRATE                  115200U
+#define NET_UART_CHANNEL              1U      /* 0=板载 ESP32-C3 USART1；1=H1 外置 ESP-01S USART2 */
 #define UART_RX_RING_SIZE              128U    /* 每通道接收环形缓冲(2的幂) */
 #define PROTO_MAX_DATA                 128U    /* 单帧数据区上限（LOG 帧最大 1+20*5=101） */
 #define PROTO_FRAME_TIMEOUT_MS         200U    /* 半帧超时，超时丢弃 */

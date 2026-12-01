@@ -32,3 +32,6 @@ stm32/motor-test/*.uvoptx
 
 # Local Wi-Fi and MQTT credentials
 esp32/zhinengyaohe_esp/local_config.h
+esp32/esp01s_onenet/local_config.h
+__pycache__/
+*.pyc

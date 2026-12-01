@@ -29,6 +29,7 @@ static struct {
     uint8_t  uart_ok;
     uint8_t  wifi_ok;
     uint8_t  mqtt_ok;
+    uint8_t  cloud_ok;
 } s_last;
 
 static uint8_t s_blink;
@@ -78,6 +79,7 @@ void Ui_Init(void)
     s_last.uart_ok  = 0xFF;
     s_last.wifi_ok  = 0xFF;
     s_last.mqtt_ok  = 0xFF;
+    s_last.cloud_ok = 0xFF;
     s_blink         = 0;
     s_edit          = 0;
     s_draft_steps   = 0;
@@ -112,6 +114,7 @@ void Ui_Init(void)
     Lcd_Text(4, 214, "ESP:", LCD_GRAY, LCD_BLACK, 1);
     Lcd_Text(76, 214, "WIFI:", LCD_GRAY, LCD_BLACK, 1);
     Lcd_Text(4, 226, "MQTT:", LCD_GRAY, LCD_BLACK, 1);
+    Lcd_Text(96, 226, "CLOUD:", LCD_GRAY, LCD_BLACK, 1);
 #endif
 }
 
@@ -205,9 +208,10 @@ void Ui_Refresh(void)
     uint8_t   uart_ok;
     uint8_t   wifi_ok;
     uint8_t   mqtt_ok;
+    uint8_t   cloud_ok;
 
     Act_GetStatus(&st);
-    Cmd_GetLinkStatus(&uart_ok, &wifi_ok, &mqtt_ok);
+    Cmd_GetLinkStatus(&uart_ok, &wifi_ok, &mqtt_ok, &cloud_ok);
     err_on = (uint8_t)(st.state == ACT_ST_ERROR);
 
     /* ---- WS2812 状态灯 ---- */
@@ -297,6 +301,10 @@ void Ui_Refresh(void)
     if (mqtt_ok != s_last.mqtt_ok) {
         s_last.mqtt_ok = mqtt_ok;
         show_str(44, 226, mqtt_ok ? "ON " : "OFF", mqtt_ok ? LCD_GREEN : LCD_GRAY);
+    }
+    if (cloud_ok != s_last.cloud_ok) {
+        s_last.cloud_ok = cloud_ok;
+        show_str(144, 226, cloud_ok ? "ON " : "OFF", cloud_ok ? LCD_GREEN : LCD_GRAY);
     }
 #endif
 }

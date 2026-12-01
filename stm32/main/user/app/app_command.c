@@ -43,7 +43,7 @@
 
 #define LINK_TIMEOUT_MS 10000U
 
-#define CH_ESP32        UART_CH_ESP32
+#define CH_NET          NET_UART_CHANNEL
 #define CH_CAM          UART_CH_CAM
 
 /* 解析状态 */
@@ -202,7 +202,7 @@ static void dispatch(uint8_t ch, uint8_t cmd, const uint8_t *d, uint8_t n)
 {
     uint8_t rc;
 
-    if (ch == CH_CAM && cmd != CMD_CAM_RESULT) {
+    if (ch != CH_NET) {
         send_ack(ch, cmd, CMD_ST_PARAM);
         return;
     }
@@ -229,7 +229,7 @@ static void dispatch(uint8_t ch, uint8_t cmd, const uint8_t *d, uint8_t n)
             reply[3] = (uint8_t)(uptime >> 8);
             reply[4] = (uint8_t)(uptime >> 16);
             reply[5] = (uint8_t)(uptime >> 24);
-            reply[6] = (uint8_t)Uart_RxOverflowCount(CH_ESP32);
+            reply[6] = (uint8_t)Uart_RxOverflowCount(CH_NET);
             send_frame(ch, CMD_LINK_PONG, reply, sizeof(reply));
         } else {
             send_ack(ch, cmd, CMD_ST_PARAM);
@@ -237,7 +237,7 @@ static void dispatch(uint8_t ch, uint8_t cmd, const uint8_t *d, uint8_t n)
         break;
 
     case CMD_NET_STATUS:
-        if (n == 1U && (d[0] & ~0x03U) == 0U) {
+        if (n == 1U && (d[0] & ~0x07U) == 0U) {
             s_net_flags = d[0];
             s_last_net_ms = Time_Ms();
             s_net_seen = 1U;
@@ -283,7 +283,7 @@ static void dispatch(uint8_t ch, uint8_t cmd, const uint8_t *d, uint8_t n)
         break;
 
     case CMD_MOVE_SLOT:
-        if (ch != CH_ESP32 || n != 2) {
+        if (ch != CH_NET || n != 2) {
             send_ack(ch, cmd, CMD_ST_PARAM);
             break;
         }
@@ -292,7 +292,7 @@ static void dispatch(uint8_t ch, uint8_t cmd, const uint8_t *d, uint8_t n)
         break;
 
     case CMD_SYNC_SLOT:
-        if (ch != CH_ESP32 || n != 1) {
+        if (ch != CH_NET || n != 1) {
             send_ack(ch, cmd, CMD_ST_PARAM);
             break;
         }
@@ -450,10 +450,11 @@ void Cmd_ReportEvent(uint8_t ev, uint8_t a, uint8_t b)
     d[0] = ev;
     d[1] = a;
     d[2] = b;
-    send_frame(CH_ESP32, CMD_EVENT, d, 3);
+    send_frame(CH_NET, CMD_EVENT, d, 3);
 }
 
-void Cmd_GetLinkStatus(uint8_t *uart_ok, uint8_t *wifi_ok, uint8_t *mqtt_ok)
+void Cmd_GetLinkStatus(uint8_t *uart_ok, uint8_t *wifi_ok,
+                       uint8_t *mqtt_ok, uint8_t *cloud_ok)
 {
     uint8_t uart = (uint8_t)(s_ping_seen &&
         !Time_Elapsed(s_last_ping_ms, LINK_TIMEOUT_MS));
@@ -463,4 +464,5 @@ void Cmd_GetLinkStatus(uint8_t *uart_ok, uint8_t *wifi_ok, uint8_t *mqtt_ok)
     *uart_ok = uart;
     *wifi_ok = (uint8_t)(net && (s_net_flags & 0x01U));
     *mqtt_ok = (uint8_t)(net && (s_net_flags & 0x02U));
+    *cloud_ok = (uint8_t)(net && (s_net_flags & 0x04U));
 }
