@@ -4,6 +4,8 @@
 
 ## 一 在 OneNET 创建产品和设备
 
+如果你已有使用 `mqtts.heclouds.com:1883` 的旧 `esp01s-bridge.ino`，可先在仓库根目录运行 `python esp32/esp01s_onenet/import_bridge_config.py "旧草图的完整路径"`。脚本会检查产品 ID、设备名和 token 是否对应、是否过期，再把 Wi-Fi 与登录信息写入被 Git 忽略的 `local_config.h`。这种情况下可以先跳过新建产品/设备；不要把旧草图中的 `$dp` 上报主题或 `Serial.print` 调试日志复制到新固件。若以后需要重新生成短期 token，再用设备 key 运行 `configure_onenet.py`。
+
 1. 登录 [中国移动 OneNET 控制台](https://open.iot.10086.cn/console/summary)。进入 **MQTT 物联网套件 / MQTTS**，添加一个产品，记下产品 ID。请按此产品线创建；Studio 和“多协议 MQTT”的接口不同。
 2. 在该产品下进入设备列表，添加一台设备，设一个英文设备名称（例如 `pillbox_01`），记下名称。查看设备详情中的**设备 key**。这个 key 不要发给别人或上传仓库。
 3. 固件连接参数按官方 MQTTS 文档填写：服务器 `mqtts.heclouds.com`，端口 `1883`（先用非 TLS 联调）；client ID=设备名称、username=产品 ID、password=设备 key 签名得到的 token。token 不是原始 key。
